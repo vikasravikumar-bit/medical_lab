@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Query Runner - MedLab{% endblock %}
+{% block page_title %}SQL Query Runner{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <h2>SQL Query Runner</h2>
+</div>
+
+<!-- Preset Queries -->
+<div class="card" style="margin-bottom:24px;">
+  <div class="card-title">📌 Preset Queries — Click to Load</div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:10px;">
+    {% for q in preset_queries %}
+    <button onclick="loadQuery(`{{ q.sql }}`)" class="preset-btn">
+      <span class="preset-num">{{ loop.index }}</span>
+      <span class="preset-title">{{ q.title[3:] }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Query Box -->
+<div class="card" style="margin-bottom:24px;">
+  <div class="card-title">✏️ Write or Paste Your Query</div>
+  <form method="POST">
+    <textarea
+      name="sql"
+      id="sqlBox"
+      rows="5"
+      style="width:100%; font-family:monospace; font-size:14px; background:#1e1e1e; color:#4ec9b0; border:1px solid #333; border-radius:8px; padding:14px; margin-bottom:14px;"
+      placeholder="e.g. SELECT * FROM Patient;">{{ sql }}</textarea>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button type="submit" class="btn btn-primary">▶ Run Query</button>
+      <button type="button" onclick="clearQuery()" class="btn btn-ghost">✕ Clear</button>
+      <span style="font-size:12px; color:#94a3b8;">You can run any SELECT, INSERT, UPDATE, DELETE query</span>
+    </div>
+  </form>
+</div>
+
+<!-- Error -->
+{% if error %}
+<div class="card" style="margin-bottom:24px; border-left:4px solid #dc2626;">
+  <div class="card-title" style="color:#dc2626;">❌ Error</div>
+  <code style="font-size:13px; color:#dc2626;">{{ error }}</code>
+</div>
+{% endif %}
+
+<!-- Results -->
+{% if results is not none %}
+<div class="card">
+  <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>📊 Query Results</span>
+    <span class="badge blue">{{ results|length }} row(s) returned</span>
+  </div>
+
+  {% if results|length == 0 %}
+    <p style="color:#64748b; font-size:14px;">Query executed successfully. No rows returned.</p>
+  {% else %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {% for col in columns %}
+          <th>{{ col }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in results %}
+        <tr>
+          {% for cell in row %}
+          <td>{{ cell if cell is not none else '-' }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<style>
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.preset-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+.preset-num {
+  width: 26px; height: 26px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.preset-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+</style>
+
+<script>
+function loadQuery(sql) {
+  document.getElementById('sqlBox').value = sql;
+  document.getElementById('sqlBox').scrollIntoView({behavior:'smooth'});
+}
+function clearQuery() {
+  document.getElementById('sqlBox').value = '';
+}
+</script>
+
+{% endblock %}

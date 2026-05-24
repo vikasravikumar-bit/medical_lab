@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Reports - MedLab{% endblock %}
+{% block page_title %}Reports{% endblock %}
+
+{% block content %}
+
+<div class="page-header"><h2>Pending Results</h2></div>
+<div class="card" style="margin-bottom:24px;">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Patient</th><th>Test</th><th>Booked On</th><th>Days Pending</th></tr>
+      </thead>
+      <tbody>
+        {% for r in pending_results %}
+        <tr>
+          <td><strong>{{ r[0] }}</strong></td>
+          <td>{{ r[1] }}</td>
+          <td>{{ r[2].strftime('%d %b %Y') if r[2] else '-' }}</td>
+          <td>
+            <span class="badge {{ 'red' if r[3] > 2 else 'amber' }}">{{ r[3] }} day(s)</span>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" style="text-align:center;color:#64748b;padding:24px;">No pending results!</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="page-header"><h2>Most Popular Tests</h2></div>
+<div class="card" style="margin-bottom:24px;">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Test Name</th><th>Total Bookings</th><th>Revenue Generated</th></tr>
+      </thead>
+      <tbody>
+        {% for p in popular %}
+        <tr>
+          <td><strong>{{ p[0] }}</strong></td>
+          <td><span class="badge blue">{{ p[1] }}</span></td>
+          <td>₹{{ p[2] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" style="text-align:center;color:#64748b;padding:24px;">No data yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="page-header"><h2>Revenue Report (Day-wise)</h2></div>
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Total Billed</th><th>Collected</th><th>Pending</th></tr>
+      </thead>
+      <tbody>
+        {% for r in revenue %}
+        <tr>
+          <td>{{ r[0] }}</td>
+          <td>₹{{ r[1] }}</td>
+          <td><span class="badge green">₹{{ r[2] }}</span></td>
+          <td><span class="badge red">₹{{ r[3] }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" style="text-align:center;color:#64748b;padding:24px;">No billing data yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

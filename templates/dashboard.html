@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - MedLab{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon blue">🧑‍⚕️</div>
+    <div>
+      <div class="stat-num">{{ patients }}</div>
+      <div class="stat-label">Total Patients</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon amber">⏳</div>
+    <div>
+      <div class="stat-num">{{ pending }}</div>
+      <div class="stat-label">Pending Results</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">✅</div>
+    <div>
+      <div class="stat-num">{{ completed }}</div>
+      <div class="stat-label">Completed Tests</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">💰</div>
+    <div>
+      <div class="stat-num">₹{{ revenue }}</div>
+      <div class="stat-label">Revenue Collected</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon red">💳</div>
+    <div>
+      <div class="stat-num">₹{{ unpaid }}</div>
+      <div class="stat-label">Unpaid Bills</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Recent Bookings</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Test</th>
+          <th>Booked On</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recent %}
+        <tr>
+          <td>{{ r[0] }}</td>
+          <td>{{ r[1] }}</td>
+          <td>{{ r[2].strftime('%d %b %Y, %I:%M %p') if r[2] else '-' }}</td>
+          <td>
+            {% if r[3] == 'Completed' %}
+              <span class="badge green">Completed</span>
+            {% elif r[3] == 'Pending' %}
+              <span class="badge amber">Pending</span>
+            {% else %}
+              <span class="badge red">Cancelled</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

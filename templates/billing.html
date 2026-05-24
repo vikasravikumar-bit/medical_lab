@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Billing - MedLab{% endblock %}
+{% block page_title %}Billing{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Bills</h2>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+         <th>Bill #</th><th>Patient</th><th>Test</th><th>Amount</th>
+          <th>Status</th><th>Mode</th><th>Created</th><th>Actions</th>        
+</tr>
+      </thead>
+      <tbody>
+        {% for b in bills %}
+        <tr>
+          <td>#{{ b[0] }}</td>
+          <td><strong>{{ b[1] }}</strong></td>
+          <td>{{ b[2] }}</td>
+          <td>₹{{ b[3] }}</td>
+          <td>
+            {% if b[4] %}<span class="badge green">Paid</span>
+            {% else %}<span class="badge red">Unpaid</span>{% endif %}
+          </td>
+          <td>{{ b[5] }}</td>
+          <td>{{ b[6].strftime('%d %b %Y') if b[6] else '-' }}</td>
+<td style="display:flex; gap:6px; flex-wrap:wrap;">
+            {% if not b[4] %}
+            <button onclick="openPayModal({{ b[0] }})" class="btn btn-success btn-sm">💳 Pay</button>
+            {% else %}
+            <span style="color:#94a3b8;font-size:13px;">{{ b[7].strftime('%d %b %Y') if b[7] else 'Paid' }}</span>
+            {% endif %}
+            <form method="POST" action="{{ url_for('delete_bill', bid=b[0]) }}"
+              onsubmit="return confirm('Delete this bill?')">
+              <button type="submit" class="btn btn-sm" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">🗑 Delete</button>
+            </form>
+          </td>
+                 </tr>
+        {% else %}
+        <tr><td colspan="8" style="text-align:center;color:#64748b;padding:32px;">No bills found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <h3>Record Payment</h3>
+    <form method="POST" id="payForm">
+      <div class="form-group" style="margin-bottom:16px;">
+        <label>Payment Mode</label>
+        <select name="payment_mode">
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+          <option value="UPI">UPI</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="btn btn-success">Confirm Payment</button>
+        <button type="button" onclick="closePayModal()" class="btn btn-ghost">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openPayModal(billId) {
+  document.getElementById('payForm').action = '/billing/pay/' + billId;
+  document.getElementById('payModal').classList.add('open');
+}
+function closePayModal() {
+  document.getElementById('payModal').classList.remove('open');
+}
+</script>
+{% endblock %}

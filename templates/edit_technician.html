@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Edit Technician - MedLab{% endblock %}
+{% block page_title %}Edit Technician{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Edit Technician</h2>
+  <a href="{{ url_for('technicians') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card" style="max-width:700px;">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" required value="{{ tech[1] }}">
+      </div>
+      <div class="form-group">
+        <label>Specialization</label>
+        <input type="text" name="specialization" value="{{ tech[2] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ tech[3] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ tech[4] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>Joined Date</label>
+        <input type="date" name="joined_date" value="{{ tech[5] or '' }}">
+      </div>
+    </div>
+    <div style="margin-top:20px; display:flex; gap:10px;">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="{{ url_for('technicians') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

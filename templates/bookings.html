@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Bookings - MedLab{% endblock %}
+{% block page_title %}Bookings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Test Bookings</h2>
+  <a href="{{ url_for('book_test') }}" class="btn btn-primary">+ Book Test</a>
+</div>
+
+<div class="filter-row">
+  <div class="filter-tabs">
+    <a href="?status=all"       class="filter-tab {{ 'active' if filter=='all' }}">All</a>
+    <a href="?status=Pending"   class="filter-tab {{ 'active' if filter=='Pending' }}">Pending</a>
+    <a href="?status=Completed" class="filter-tab {{ 'active' if filter=='Completed' }}">Completed</a>
+    <a href="?status=Cancelled" class="filter-tab {{ 'active' if filter=='Cancelled' }}">Cancelled</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+        <th>ID</th><th>Patient</th><th>Test</th><th>Technician</th>
+          <th>Booked On</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>#{{ b[0] }}</td>
+          <td><strong>{{ b[1] }}</strong></td>
+          <td>{{ b[2] }}</td>
+          <td>{{ b[3] or 'Not assigned' }}</td>
+          <td>{{ b[4].strftime('%d %b %Y, %I:%M %p') if b[4] else '-' }}</td>
+          <td>
+            {% if b[5] == 'Completed' %}<span class="badge green">Completed</span>
+            {% elif b[5] == 'Pending' %}<span class="badge amber">Pending</span>
+            {% else %}<span class="badge red">Cancelled</span>{% endif %}
+          </td>
+         <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            {% if b[5] == 'Pending' %}
+            <a href="{{ url_for('enter_result', rid=b[0]) }}" class="btn btn-success btn-sm">✏️ Result</a>
+            <form method="POST" action="{{ url_for('cancel_booking', rid=b[0]) }}"
+              onsubmit="return confirm('Cancel this booking?')">
+              <button type="submit" class="btn btn-sm" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">⛔ Cancel</button>
+            </form>
+            {% else %}
+            <span style="color:#94a3b8; font-size:13px;">Done</span>
+            {% endif %}
+            <form method="POST" action="{{ url_for('delete_booking', rid=b[0]) }}"
+              onsubmit="return confirm('Delete this booking and its bill?')">
+              <button type="submit" class="btn btn-sm" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">🗑 Delete</button>
+            </form>
+          </td>        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:#64748b;padding:32px;">No bookings found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

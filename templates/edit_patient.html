@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Edit Patient - MedLab{% endblock %}
+{% block page_title %}Edit Patient{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Edit Patient</h2>
+  <a href="{{ url_for('patients') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card" style="max-width:700px;">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" required value="{{ patient[1] }}">
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" name="age" min="0" max="120" value="{{ patient[2] }}">
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select name="gender">
+          <option value="Male" {{ 'selected' if patient[3]=='Male' }}>Male</option>
+          <option value="Female" {{ 'selected' if patient[3]=='Female' }}>Female</option>
+          <option value="Other" {{ 'selected' if patient[3]=='Other' }}>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ patient[4] }}">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ patient[5] }}">
+      </div>
+      <div class="form-group full">
+        <label>Address</label>
+        <textarea name="address">{{ patient[6] }}</textarea>
+      </div>
+    </div>
+    <div style="margin-top:20px; display:flex; gap:10px;">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="{{ url_for('patients') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

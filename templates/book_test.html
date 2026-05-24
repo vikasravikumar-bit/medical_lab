@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Book Test - MedLab{% endblock %}
+{% block page_title %}Book Test{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Book a New Test</h2>
+  <a href="{{ url_for('bookings') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card" style="max-width:600px;">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Select Patient *</label>
+        <select name="patient_id" required>
+          <option value="">-- Choose Patient --</option>
+          {% for p in patients %}
+          <option value="{{ p[0] }}">{{ p[1] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Select Test *</label>
+        <select name="test_id" required>
+          <option value="">-- Choose Test --</option>
+          {% for t in tests %}
+          <option value="{{ t[0] }}">{{ t[1] }} — ₹{{ t[2] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Assign Technician</label>
+        <select name="tech_id">
+          <option value="">-- Assign Later --</option>
+          {% for t in techs %}
+          <option value="{{ t[0] }}">{{ t[1] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:20px;">
+      <button type="submit" class="btn btn-primary">Book Test & Create Bill</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

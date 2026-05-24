@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Add Test - MedLab{% endblock %}
+{% block page_title %}Add Test{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Add New Test</h2>
+  <a href="{{ url_for('tests') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card" style="max-width:700px;">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Test Name *</label>
+        <input type="text" name="test_name" required placeholder="e.g. CBC">
+      </div>
+      <div class="form-group">
+        <label>Price (₹) *</label>
+        <input type="number" name="price" step="0.01" required placeholder="e.g. 350">
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <input type="text" name="description" placeholder="e.g. Complete Blood Count">
+      </div>
+      <div class="form-group">
+        <label>Normal Range</label>
+        <input type="text" name="normal_range" placeholder="e.g. 70-100 mg/dL">
+      </div>
+      <div class="form-group">
+        <label>Turnaround Days</label>
+        <input type="number" name="turnaround_days" value="1" min="1">
+      </div>
+    </div>
+    <div style="margin-top:20px;">
+      <button type="submit" class="btn btn-primary">Save Test</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Add Technician - MedLab{% endblock %}
+{% block page_title %}Add Technician{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Add Lab Technician</h2>
+  <a href="{{ url_for('technicians') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card" style="max-width:600px;">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Dr. Meena Rao">
+      </div>
+      <div class="form-group">
+        <label>Specialization</label>
+        <input type="text" name="specialization" placeholder="e.g. Haematology">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone" placeholder="e.g. 9000000001">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="e.g. meena@lab.com">
+      </div>
+      <div class="form-group">
+        <label>Joined Date</label>
+        <input type="date" name="joined_date">
+      </div>
+    </div>
+    <div style="margin-top:20px;">
+      <button type="submit" class="btn btn-primary">Save Technician</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

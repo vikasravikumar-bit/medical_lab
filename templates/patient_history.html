@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Patient History - MedLab{% endblock %}
+{% block page_title %}Patient History{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>{{ patient[1] }}'s Test History</h2>
+  <a href="{{ url_for('patients') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="two-col" style="margin-bottom:20px;">
+  <div class="card">
+    <div class="card-title">Patient Info</div>
+    <table style="width:100%; font-size:14px;">
+      <tr><td style="color:#64748b; padding:6px 0;">Age</td><td>{{ patient[2] }}</td></tr>
+      <tr><td style="color:#64748b; padding:6px 0;">Gender</td><td>{{ patient[3] }}</td></tr>
+      <tr><td style="color:#64748b; padding:6px 0;">Phone</td><td>{{ patient[4] }}</td></tr>
+      <tr><td style="color:#64748b; padding:6px 0;">Email</td><td>{{ patient[5] }}</td></tr>
+      <tr><td style="color:#64748b; padding:6px 0;">Address</td><td>{{ patient[6] }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Test History</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Test</th><th>Booked</th><th>Result Date</th>
+          <th>Result</th><th>Status</th><th>Amount</th><th>Paid</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in history %}
+        <tr>
+          <td>{{ h[0] }}</td>
+          <td>{{ h[1].strftime('%d %b %Y') if h[1] else '-' }}</td>
+          <td>{{ h[2].strftime('%d %b %Y') if h[2] else '-' }}</td>
+          <td>{{ h[3] or '-' }}</td>
+          <td>
+            {% if h[4] == 'Completed' %}<span class="badge green">Completed</span>
+            {% elif h[4] == 'Pending' %}<span class="badge amber">Pending</span>
+            {% else %}<span class="badge red">Cancelled</span>{% endif %}
+          </td>
+          <td>₹{{ h[6] or '-' }}</td>
+          <td>
+            {% if h[7] %}<span class="badge green">Paid</span>
+            {% else %}<span class="badge red">Unpaid</span>{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:#64748b;padding:32px;">No test history.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

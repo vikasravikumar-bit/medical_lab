@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Edit Test - MedLab{% endblock %}
+{% block page_title %}Edit Test{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Edit Test</h2>
+  <a href="{{ url_for('tests') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card" style="max-width:700px;">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Test Name *</label>
+        <input type="text" name="test_name" required value="{{ test[1] }}">
+      </div>
+      <div class="form-group">
+        <label>Price (₹) *</label>
+        <input type="number" name="price" step="0.01" required value="{{ test[3] }}">
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <input type="text" name="description" value="{{ test[2] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>Normal Range</label>
+        <input type="text" name="normal_range" value="{{ test[4] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>Turnaround Days</label>
+        <input type="number" name="turnaround_days" value="{{ test[5] }}" min="1">
+      </div>
+    </div>
+    <div style="margin-top:20px; display:flex; gap:10px;">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="{{ url_for('tests') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

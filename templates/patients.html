@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Patients - MedLab{% endblock %}
+{% block page_title %}Patients{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>All Patients</h2>
+  <a href="{{ url_for('add_patient') }}" class="btn btn-primary">+ Add Patient</a>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Age</th><th>Gender</th>
+          <th>Phone</th><th>Email</th><th>Address</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td>{{ p[0] }}</td>
+          <td><strong>{{ p[1] }}</strong></td>
+          <td>{{ p[2] }}</td>
+          <td>{{ p[3] }}</td>
+          <td>{{ p[4] }}</td>
+          <td>{{ p[5] }}</td>
+          <td>{{ p[6] }}</td>
+         <td style="display:flex; gap:6px;">
+            <a href="{{ url_for('patient_history', pid=p[0]) }}" class="btn btn-ghost btn-sm">📋 History</a>
+            <a href="{{ url_for('edit_patient', pid=p[0]) }}" class="btn btn-sm" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">✏️ Edit</a>
+            <form method="POST" action="{{ url_for('delete_patient', pid=p[0]) }}"
+              onsubmit="return confirm('Delete this patient and all their records?')">
+              <button type="submit" class="btn btn-sm" style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">🗑 Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" style="text-align:center; color:#64748b; padding:32px;">No patients found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

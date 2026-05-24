@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Enter Result - MedLab{% endblock %}
+{% block page_title %}Enter Result{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Enter Test Result</h2>
+  <a href="{{ url_for('bookings') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-title">Booking Info</div>
+    <table style="width:100%; font-size:14px;">
+      <tr><td style="color:#64748b;padding:6px 0;">Patient</td><td><strong>{{ booking[9] }}</strong></td></tr>
+      <tr><td style="color:#64748b;padding:6px 0;">Test</td><td>{{ booking[10] }}</td></tr>
+      <tr><td style="color:#64748b;padding:6px 0;">Normal Range</td><td><span class="badge blue">{{ booking[11] or 'N/A' }}</span></td></tr>
+      <tr><td style="color:#64748b;padding:6px 0;">Booked On</td><td>{{ booking[4].strftime('%d %b %Y') if booking[4] else '-' }}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Enter Result</div>
+    <form method="POST">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Result Value *</label>
+        <input type="text" name="result_value" required placeholder="e.g. 95 mg/dL">
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Remarks</label>
+        <textarea name="remarks" placeholder="Any observations or notes..."></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:20px;">
+        <label>Technician</label>
+        <select name="tech_id">
+          {% for t in techs %}
+          <option value="{{ t[0] }}" {{ 'selected' if booking[2]==t[0] }}>{{ t[1] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-success">Save Result & Mark Completed</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

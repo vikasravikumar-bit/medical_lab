@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Medical Lab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>MedLab</h1>
+    <span>Management System</span>
+  </div>
+  <nav>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">🏠 Dashboard</a>
+    <a href="{{ url_for('patients') }}" class="{{ 'active' if request.endpoint in ['patients','add_patient','patient_history'] }}">🧑 Patients</a>
+    <a href="{{ url_for('tests') }}" class="{{ 'active' if request.endpoint in ['tests','add_test'] }}">🧪 Tests</a>
+    <a href="{{ url_for('bookings') }}" class="{{ 'active' if request.endpoint in ['bookings','book_test','enter_result'] }}">📋 Bookings</a>
+    <a href="{{ url_for('billing') }}" class="{{ 'active' if request.endpoint=='billing' }}">💳 Billing</a>
+    <a href="{{ url_for('technicians') }}" class="{{ 'active' if request.endpoint in ['technicians','add_technician'] }}">👨‍🔬 Technicians</a>
+    <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint=='reports' }}">📊 Reports</a>
+<a href="{{ url_for('query_runner') }}" class="{{ 'active' if request.endpoint=='query_runner' }}">🖥️ Query Runner</a>
+  </nav>
+  <div class="sidebar-footer">
+  Logged in as <strong style="color:#fff;">{{ session.username }}</strong><br>
+  <a href="{{ url_for('logout') }}" style="color:#fca5a5; font-size:12px; text-decoration:none;">⏻ Logout</a>
+</div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+  </div>
+  <div class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+</body>
+</html>
